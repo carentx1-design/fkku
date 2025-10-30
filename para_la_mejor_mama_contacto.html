@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para la Mejor Mamá ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Corazones flotantes */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff6b9d;
+            font-size: 20px;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.7;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.7; }
+            50% { transform: translateY(-10px) rotate(180deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: bounceIn 1s ease-out;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            color: #d63384;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #6f42c1;
+            margin-bottom: 20px;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3) rotate(-5deg); opacity: 0; }
+            50% { transform: scale(1.05) rotate(2deg); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .messages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: slideUp 0.8s ease-out forwards;
+            position: relative;
+            border: 3px solid transparent;
+            background-clip: padding-box;
+            transition: all 0.3s ease;
+        }
+
+        .message-card:nth-child(1) { animation-delay: 0.1s; }
+        .message-card:nth-child(2) { animation-delay: 0.3s; }
+        .message-card:nth-child(3) { animation-delay: 0.5s; }
+        .message-card:nth-child(4) { animation-delay: 0.7s; }
+        .message-card:nth-child(5) { animation-delay: 0.9s; }
+        .message-card:nth-child(6) { animation-delay: 1.1s; }
+
+        .message-card:hover {
+            transform: translateY(-10px) rotate(1deg);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .message-card::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #f8b500, #ff6b9d);
+            border-radius: 25px;
+            z-index: -1;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background: linear-gradient(45deg, #ff6b9d, #c44569, #f8b500, #ff6b9d); }
+            50% { background: linear-gradient(45deg, #f8b500, #ff6b9d, #c44569, #f8b500); }
+        }
+
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .message-icon {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .message-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #2c3e50;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            animation: fadeIn 2s ease-out;
+        }
+
+        .footer h2 {
+            color: #e74c3c;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.1); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.1); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sparkle {
+            position: absolute;
+            color: #ffd700;
+            font-size: 1.5rem;
+            animation: sparkle 2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .message-card {
+                padding: 20px;
+            }
+            
+            .messages-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="heartsContainer"></div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>💕 Para la Mejor Mamá del Mundo 💕</h1>
+            <p>Mensajes llenos de amor y gratitud</p>
+        </div>
+
+        <div class="messages-grid">
+            <div class="message-card">
+                <div class="message-icon">🌸</div>
+                <div class="message-text">
+                    "Mamá, tu amor es como el sol que ilumina mis días más oscuros. Gracias por ser mi luz, mi guía y mi mayor inspiración."
+                </div>
+            </div>
+
+            <div class="message-card">
+                <div class="message-icon">💝</div>
+                <div class="message-text">
+                    "No hay palabras suficientes para expresar lo agradecido que estoy por tenerte como madre. Tu paciencia y comprensión son infinitas."
+                </div>
+            </div>
+
+            <div class="message-card">
+                <div class="message-icon">🦋</div>
+                <div class="message-text">
+                    "Mamá, tus abrazos tienen el poder de curar cualquier herida y tu sonrisa puede alegrar el día más triste. Eres mágica."
+                </div>
+            </div>
+
+            <div class="message-card">
+                <div class="message-icon">🌺</div>
+                <div class="message-text">
+                    "Gracias por enseñarme que el amor verdadero es incondicional. Por mostrarme que la familia es el tesoro más valioso."
+                </div>
+            </div>
+
+            <div class="message-card">
+                <div class="message-icon">✨</div>
+                <div class="message-text">
+                    "Mamá, eres mi heroína sin capa, mi confidente y mi mejor amiga. Tu fuerza me inspira a ser mejor cada día."
+                </div>
+            </div>
+
+            <div class="message-card">
+                <div class="message-icon">💖</div>
+                <div class="message-text">
+                    "Tu amor es el regalo más hermoso que he recibido en la vida. Cada sacrificio que has hecho por mí no ha pasado desapercibido."
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h2>Te Amo Infinitamente, Mamá ❤️</h2>
+            <p>Eres y serás siempre mi mayor bendición</p>
+<div style="margin-top:20px; font-size:1rem; color:#6f42c1;"><p>📧 <strong>Contacto:</strong> <a href="mailto:karenpineda2325@gmail.com" style="color:#d63384; text-decoration:none;">karenpineda2325@gmail.com</a></p><p>📱 <strong>Teléfono:</strong> <a href="https://wa.me/573144141848" target="_blank" style="color:#d63384; text-decoration:none;">+57 314 4141848</a></p></div>
+        </div>
+    </div>
+
+    <script>
+        // Crear corazones flotantes
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💕';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            heart.style.animationDelay = Math.random() * 2 + 's';
+            
+            document.getElementById('heartsContainer').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Crear estrellas brillantes aleatorias
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = '✨';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 2000);
+        }
+
+        // Generar corazones cada 2 segundos
+        setInterval(createFloatingHeart, 2000);
+
+        // Crear sparkles al hacer clic
+        document.addEventListener('click', (e) => {
+            createSparkle(e.clientX, e.clientY);
+        });
+
+        // Sparkles aleatorios cada 3 segundos
+        setInterval(() => {
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            createSparkle(x, y);
+        }, 3000);
+
+        // Inicializar algunos corazones al cargar
+        for(let i = 0; i < 5; i++) {
+            setTimeout(createFloatingHeart, i * 500);
+        }
+    </script>
+</body>
+</html>
